@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://cc7seu8wq5g7l"]
+
+[ext_resource type="Script" uid="uid://c7i7rs0gi027m" path="res://Scripts/Enemy/enemy.gd" id="1_8i5br"]
+[ext_resource type="Texture2D" uid="uid://wj4bstj5qqxb" path="res://Sprites/Enemy/Eyeball.aseprite" id="2_5ni41"]
+[ext_resource type="Script" uid="uid://c3nqqid2pcybw" path="res://Scripts/General/health.gd" id="3_5ni41"]
+[ext_resource type="Script" uid="uid://c4ys4ty2fokwc" path="res://Scripts/General/damager.gd" id="3_5ux7h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g6y8q"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ux7h"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ni41"]
+radius = 16.03122
+
+[node name="BasicRunners" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_8i5br")
+min_distance = 9.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_5ni41")
+
+[node name="WorldCollider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_g6y8q")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("3_5ux7h")
+knockback = 300.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_5ux7h")
+
+[node name="HurtBox" type="Area2D" parent="." groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 18
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_5ni41")
+script = ExtResource("3_5ni41")
+max_health = 12.0
+
+[node name="HurtTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="died" from="HurtBox/CollisionShape2D" to="." method="_on_collision_shape_2d_died"]

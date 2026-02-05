@@ -1,0 +1,895 @@
+[gd_scene load_steps=53 format=3 uid="uid://dqapas2mjdri"]
+
+[ext_resource type="Script" uid="uid://e2sabh7so3ik" path="res://Scripts/Player/player.gd" id="1_a3d8c"]
+[ext_resource type="Texture2D" uid="uid://xnbgcqd0tleb" path="res://Sprites/Player/VineStart.aseprite" id="2_htcer"]
+[ext_resource type="PackedScene" uid="uid://b2d0lotfcgjfp" path="res://Scenes/Player/vinemid.tscn" id="3_dd0ac"]
+[ext_resource type="PackedScene" uid="uid://dux6owqcelmcn" path="res://Scenes/Player/vineend.tscn" id="4_0u5uq"]
+[ext_resource type="Script" uid="uid://c4ys4ty2fokwc" path="res://Scripts/General/damager.gd" id="5_0u5uq"]
+[ext_resource type="Script" uid="uid://c3nqqid2pcybw" path="res://Scripts/General/health.gd" id="6_dd0ac"]
+[ext_resource type="Script" uid="uid://dqu8sqx8bimsj" path="res://Scripts/Enemy/enemyspawning.gd" id="7_7g0yx"]
+[ext_resource type="PackedScene" uid="uid://cc7seu8wq5g7l" path="res://Scenes/Enemies/basic_runners.tscn" id="8_dey5f"]
+[ext_resource type="Script" uid="uid://d3tlmcfkovxfv" path="res://Scripts/Player/userinterface.gd" id="8_jlvik"]
+[ext_resource type="FontFile" uid="uid://du4vooum7e6sm" path="res://addons/Minecraft.ttf" id="9_74mp2"]
+[ext_resource type="PackedScene" uid="uid://ciaxrxkdlcwq6" path="res://Scenes/Player/Card/damageup.tscn" id="9_gk6dx"]
+[ext_resource type="Texture2D" uid="uid://cy6t8t54v28fy" path="res://Sprites/Player/Player-Sheet.png" id="9_jhyir"]
+[ext_resource type="PackedScene" uid="uid://6njqd8uahfsf" path="res://Scenes/Player/Card/rangeup.tscn" id="10_06tpx"]
+[ext_resource type="PackedScene" uid="uid://c1yh0o3ccnsoc" path="res://Scenes/Player/Card/swingup.tscn" id="11_7g0yx"]
+[ext_resource type="Script" uid="uid://dlo8ytf2dndvm" path="res://Scripts/Player/card_button.gd" id="11_74mp2"]
+[ext_resource type="PackedScene" uid="uid://opvqfa2akvmj" path="res://Scenes/Player/Card/speedup.tscn" id="15_r5xpd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dd0ac"]
+radius = 18.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74mp2"]
+atlas = ExtResource("9_jhyir")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oikmp"]
+atlas = ExtResource("9_jhyir")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06tpx"]
+atlas = ExtResource("9_jhyir")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7g0yx"]
+atlas = ExtResource("9_jhyir")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dey5f"]
+atlas = ExtResource("9_jhyir")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5xpd"]
+atlas = ExtResource("9_jhyir")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ks1b7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74mp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oikmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06tpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7g0yx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dey5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5xpd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htcer"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_74mp2"]
+radius = 5.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_dey5f"]
+font = ExtResource("9_74mp2")
+shadow_size = 6
+shadow_color = Color(0.3531382, 0.1302819, 0.18012056, 0.13333334)
+
+[sub_resource type="Animation" id="Animation_r5xpd"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 0.8333333, 0.93333334, 1.1666666, 2),
+"transitions": PackedFloat32Array(1, 2.0000005, 1, 1, 0.6372803, 0.7071068),
+"update": 0,
+"values": [Color(1, 1, 1, 0.1882353), Color(1, 1, 1, 0.57254905), Color(1, 1, 1, 0.3372549), Color(1, 1, 1, 0.54901963), Color(1, 1, 1, 0.5026591), Color(1, 1, 1, 0.1882353)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.66495514, 0.832719, 0.9333774, 1.1682469, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 3.4822016),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.425, 1.425), Vector2(1.182, 1.182), Vector2(1.425, 1.425), Vector2(1.257, 1.257), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ks1b7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.1882353)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hnuln"]
+_data = {
+&"Idle": SubResource("Animation_r5xpd"),
+&"RESET": SubResource("Animation_ks1b7")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0u5uq"]
+bg_color = Color(1, 1, 1, 0.09411765)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlvik"]
+bg_color = Color(0.919895, 0, 0.29372412, 1)
+
+[sub_resource type="Theme" id="Theme_gk6dx"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_0u5uq")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_jlvik")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5xpd"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.56452966, 0.21241719, 0.19629431, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ks1b7"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="Theme" id="Theme_hnuln"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_r5xpd")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_ks1b7")
+
+[sub_resource type="Animation" id="Animation_gk6dx"]
+resource_name = "Down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 700)]
+}
+
+[sub_resource type="Animation" id="Animation_0u5uq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 700)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../../HurtBox:process_mode")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../..:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../..:process_mode")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../../Camera/EnemySpawner:process_mode")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_jlvik"]
+resource_name = "Up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 700), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dey5f"]
+resource_name = "death"
+length = 1.198
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.79001546, 1),
+"transitions": PackedFloat32Array(2.7320805, 0.4204482, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 770), Vector2(0, 730)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../HurtBox:process_mode")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../..:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.78),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.3976407, 0.11849899, 0.119643055, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../..:process_mode")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 4]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../../Camera/EnemySpawner:process_mode")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jhyir"]
+_data = {
+&"Down": SubResource("Animation_gk6dx"),
+&"RESET": SubResource("Animation_0u5uq"),
+&"Up": SubResource("Animation_jlvik"),
+&"death": SubResource("Animation_dey5f")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74mp2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oikmp"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06tpx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7g0yx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dey5f"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_r5xpd"]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/fonts/font = ExtResource("9_74mp2")
+Button/styles/disabled = SubResource("StyleBoxFlat_74mp2")
+Button/styles/focus = SubResource("StyleBoxFlat_oikmp")
+Button/styles/hover = SubResource("StyleBoxFlat_06tpx")
+Button/styles/normal = SubResource("StyleBoxFlat_7g0yx")
+Button/styles/pressed = SubResource("StyleBoxFlat_dey5f")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jhyir"]
+line_spacing = 8.935
+font_size = 40
+
+[sub_resource type="Animation" id="Animation_oikmp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/UI:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_74mp2"]
+resource_name = "invincible"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.7974364, 0.9974364, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.23303357, 0.11502298, 0.03872237, 0), Color(1, 1, 1, 1), Color(0.23303357, 0.11502298, 0.03872237, 0), Color(1, 1, 1, 1), Color(0.23303357, 0.11502298, 0.03872237, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_06tpx"]
+resource_name = "stunned"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.14029261, 0.17647305, 0.22038293, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7g0yx"]
+_data = {
+&"RESET": SubResource("Animation_oikmp"),
+&"invincible": SubResource("Animation_74mp2"),
+&"stunned": SubResource("Animation_06tpx")
+}
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("vine_end", "weapon_holder", "attack_collider") groups=["Player"]]
+collision_layer = 2
+script = ExtResource("1_a3d8c")
+speed = 150.0
+vine_end = NodePath("WeaponPivot/VineEnd")
+vine_mid = ExtResource("3_dd0ac")
+weapon_holder = NodePath("WeaponPivot")
+attack_collider = NodePath("WeaponPivot/HitBox/CollisionShape2D")
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+position = Vector2(0, 2)
+
+[node name="VineStart" type="Sprite2D" parent="WeaponPivot"]
+z_index = 5
+rotation = 6.2831855
+texture = ExtResource("2_htcer")
+
+[node name="VineEnd" parent="WeaponPivot" instance=ExtResource("4_0u5uq")]
+position = Vector2(0, -10)
+
+[node name="HitBox" type="Area2D" parent="WeaponPivot"]
+visible = false
+collision_layer = 16
+collision_mask = 12
+script = ExtResource("5_0u5uq")
+knockback = 250.0
+is_player = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/HitBox"]
+shape = SubResource("CircleShape2D_dd0ac")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ks1b7")
+autoplay = "default"
+frame_progress = 0.6835536
+
+[node name="WorldCollider" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("CircleShape2D_htcer")
+
+[node name="Camera" type="Camera2D" parent="."]
+process_mode = 3
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+
+[node name="EnemySpawner" type="Node2D" parent="Camera"]
+script = ExtResource("7_7g0yx")
+spawnObject = ExtResource("8_dey5f")
+
+[node name="HurtBox" type="Area2D" parent="." groups=["Player"]]
+collision_layer = 2
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+process_mode = 3
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_74mp2")
+script = ExtResource("6_dd0ac")
+is_health_bar = true
+max_health = 20.0
+experience_drops = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeathScreen" type="Control" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -731.0
+offset_bottom = -731.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/DeathScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -0.0007324219
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.1882353)
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -81.5
+offset_top = -11.5
+offset_right = 81.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(81.65, 11.44)
+theme_override_colors/font_color = Color(1, 0.12156863, 0.105882354, 1)
+text = "press ' R ' to restart"
+label_settings = SubResource("LabelSettings_dey5f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI/DeathScreen"]
+libraries = {
+&"": SubResource("AnimationLibrary_hnuln")
+}
+autoplay = "Idle"
+
+[node name="Score" type="Label" parent="CanvasLayer/UI/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = -81.00128
+offset_right = 25.246338
+offset_bottom = -58.00128
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.685, 1.685)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("9_74mp2")
+text = "Culled In this life : 00"
+horizontal_alignment = 1
+
+[node name="HighScore" type="Label" parent="CanvasLayer/UI/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = -161.00128
+offset_right = 25.246338
+offset_bottom = -126.00128
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.685, 1.685)
+theme_override_colors/font_color = Color(1, 0, 0.2166667, 1)
+theme_override_fonts/font = ExtResource("9_74mp2")
+text = "Most Culled:
+00"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -391.0
+offset_top = 32.0
+offset_right = -169.75366
+offset_bottom = 55.0
+grow_horizontal = 0
+scale = Vector2(1.685, 1.685)
+theme_override_colors/font_color = Color(0.91764706, 0, 0.29411766, 1)
+theme_override_fonts/font = ExtResource("9_74mp2")
+text = "Culled : 00"
+horizontal_alignment = 2
+
+[node name="ExpBar" type="ProgressBar" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+theme = SubResource("Theme_gk6dx")
+value = 16.27
+show_percentage = false
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_hnuln")
+value = 16.27
+show_percentage = false
+
+[node name="TheCardZone" type="ColorRect" parent="CanvasLayer/UI" node_paths=PackedStringArray("anchors")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 700.0
+offset_bottom = 699.999
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 0.21568628)
+script = ExtResource("8_jlvik")
+anchors = [NodePath("Cards/Left"), NodePath("Cards/Mid"), NodePath("Cards/Right")]
+cardarray = Array[Resource]([ExtResource("9_gk6dx"), ExtResource("10_06tpx"), ExtResource("11_7g0yx"), ExtResource("15_r5xpd")])
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI/TheCardZone"]
+libraries = {
+&"": SubResource("AnimationLibrary_jhyir")
+}
+autoplay = "RESET"
+
+[node name="DontUpgrade" type="Button" parent="CanvasLayer/UI/TheCardZone"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 354.0
+offset_top = -606.0012
+offset_right = 484.0
+offset_bottom = -568.0012
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("9_74mp2")
+text = "Don't Upgrade"
+
+[node name="Cards" type="Control" parent="CanvasLayer/UI/TheCardZone"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 20.699402
+offset_right = 20.0
+offset_bottom = 60.6994
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Left" type="Control" parent="CanvasLayer/UI/TheCardZone/Cards"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -370.0
+offset_top = -20.0
+offset_right = -330.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/UI/TheCardZone/Cards/Left"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.5
+offset_top = -206.69995
+offset_right = 130.5
+offset_bottom = 246.08505
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_r5xpd")
+text = "l"
+script = ExtResource("11_74mp2")
+
+[node name="Mid" type="Control" parent="CanvasLayer/UI/TheCardZone/Cards"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/UI/TheCardZone/Cards/Mid"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.5
+offset_top = -206.69995
+offset_right = 130.5
+offset_bottom = 246.08505
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_r5xpd")
+text = "l"
+script = ExtResource("11_74mp2")
+
+[node name="Right" type="Control" parent="CanvasLayer/UI/TheCardZone/Cards"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 330.0
+offset_top = -20.0
+offset_right = 370.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/UI/TheCardZone/Cards/Right"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.5
+offset_top = -206.69995
+offset_right = 130.5
+offset_bottom = 246.08505
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_r5xpd")
+text = "l"
+script = ExtResource("11_74mp2")
+
+[node name="Upgrades" type="Label" parent="CanvasLayer/UI/TheCardZone"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -312.0
+offset_top = 46.0
+offset_right = 306.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_74mp2")
+text = "UPGRADES"
+label_settings = SubResource("LabelSettings_jhyir")
+horizontal_alignment = 1
+
+[node name="InvincibleTimer" type="Timer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7g0yx")
+}
+
+[connection signal="leveled_up" from="." to="CanvasLayer/UI/TheCardZone" method="_on_player_leveled_up"]
+[connection signal="died" from="HurtBox/CollisionShape2D" to="." method="_on_collision_shape_2d_died"]
+[connection signal="button_down" from="CanvasLayer/UI/TheCardZone/DontUpgrade" to="CanvasLayer/UI/TheCardZone" method="_on_card_selected"]
+[connection signal="timeout" from="InvincibleTimer" to="." method="_on_timer_timeout"]

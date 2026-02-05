@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dux6owqcelmcn"]
+
+[ext_resource type="Script" uid="uid://ymi4tx2f6h1s" path="res://Scripts/Player/fliponclick.gd" id="1_4g0mc"]
+[ext_resource type="Texture2D" uid="uid://c8sefufr2eax5" path="res://Sprites/Player/VineEnd.aseprite" id="1_hawdw"]
+
+[node name="VineEnd" type="Node2D"]
+script = ExtResource("1_4g0mc")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = 5
+texture = ExtResource("1_hawdw")

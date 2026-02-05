@@ -1,0 +1,206 @@
+[gd_scene load_steps=19 format=3 uid="uid://vmxoo88kopeq"]
+
+[ext_resource type="PackedScene" uid="uid://dqapas2mjdri" path="res://Scenes/Player/player.tscn" id="1_ggvtl"]
+[ext_resource type="PackedScene" uid="uid://df8dl8qw0jyu5" path="res://Scenes/Environment/tree.tscn" id="2_dsw7q"]
+[ext_resource type="Script" uid="uid://dqu8sqx8bimsj" path="res://Scripts/Enemy/enemyspawning.gd" id="3_kcjjr"]
+[ext_resource type="Script" uid="uid://diq1tnogggdvf" path="res://Scripts/Environment/propspawning.gd" id="3_n1for"]
+[ext_resource type="PackedScene" uid="uid://cc7seu8wq5g7l" path="res://Scenes/Enemies/basic_runners.tscn" id="4_gbtj7"]
+[ext_resource type="Script" uid="uid://c20m4riq7cpox" path="res://Scripts/General/animateonaction.gd" id="7_12iek"]
+[ext_resource type="Texture2D" uid="uid://edm2ii6r2ud5" path="res://Sprites/Misc/Mouse.aseprite" id="7_kp7gq"]
+[ext_resource type="Texture2D" uid="uid://csnq8h3eyuqq4" path="res://Sprites/Misc/WASD.aseprite" id="8_12iek"]
+[ext_resource type="AudioStream" uid="uid://bbaogeoyqbjty" path="res://Sprites/Misc/SpotiDownloader.com - The Only Thing I Know For Real - Maniac Agenda Mix - Tyson Yen.mp3" id="9_kp7gq"]
+[ext_resource type="Texture2D" uid="uid://bphpmvjm1dcgl" path="res://Sprites/Player/hex.aseprite" id="10_12iek"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r00hr"]
+radius = 13.038404
+
+[sub_resource type="Animation" id="Animation_caq5a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mouse:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mouse:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_r00hr"]
+resource_name = "dissapear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mouse:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.55, 0.11549999, 0.1517084, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mouse:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.76666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 24.485)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bekxr"]
+_data = {
+&"RESET": SubResource("Animation_caq5a"),
+&"dissapear": SubResource("Animation_r00hr")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_caq5a"]
+radius = 16.03122
+
+[sub_resource type="Animation" id="Animation_scn2e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wasd:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wasd:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, -2)]
+}
+
+[sub_resource type="Animation" id="Animation_8ff2w"]
+resource_name = "dissapear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wasd:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.6596212, 0.276223, 0.18503356, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wasd:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-2, -2), Vector2(-2, 27.06)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k744d"]
+_data = {
+&"RESET": SubResource("Animation_scn2e"),
+&"dissapear": SubResource("Animation_8ff2w")
+}
+
+[node name="World" type="Node2D"]
+y_sort_enabled = true
+
+[node name="World Generator" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("3_n1for")
+spawnObject = ExtResource("2_dsw7q")
+
+[node name="Enemies" type="Node2D" parent="."]
+position = Vector2(0, -206)
+script = ExtResource("3_kcjjr")
+spawnObject = ExtResource("4_gbtj7")
+
+[node name="Player" parent="." instance=ExtResource("1_ggvtl")]
+
+[node name="Mouse" type="Area2D" parent="."]
+position = Vector2(109, -60)
+collision_mask = 2
+script = ExtResource("7_12iek")
+
+[node name="Mouse" type="Sprite2D" parent="Mouse"]
+texture = ExtResource("7_kp7gq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouse"]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_r00hr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Mouse"]
+libraries = {
+&"": SubResource("AnimationLibrary_bekxr")
+}
+
+[node name="WASD" type="Area2D" parent="."]
+position = Vector2(147, -59)
+collision_mask = 2
+script = ExtResource("7_12iek")
+
+[node name="Wasd" type="Sprite2D" parent="WASD"]
+position = Vector2(-2, -2)
+texture = ExtResource("8_12iek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WASD"]
+position = Vector2(-3, 0)
+shape = SubResource("CircleShape2D_caq5a")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WASD"]
+libraries = {
+&"": SubResource("AnimationLibrary_k744d")
+}
+
+[node name="Tree" parent="." instance=ExtResource("2_dsw7q")]
+position = Vector2(0, -221)
+
+[node name="Music" type="AudioStreamPlayer2D" parent="Tree"]
+process_mode = 3
+position = Vector2(1, 0)
+stream = ExtResource("9_kp7gq")
+autoplay = true
+attenuation = 0.0059207594
+playback_type = 1
+parameters/looping = true
+
+[node name="Hex" type="Sprite2D" parent="."]
+modulate = Color(0.83033526, 0.83033514, 0.83033514, 1)
+z_index = -5
+position = Vector2(2, -10)
+texture = ExtResource("10_12iek")
